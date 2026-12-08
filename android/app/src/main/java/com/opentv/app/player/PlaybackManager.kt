@@ -259,13 +259,13 @@ class PlaybackManager(
     }
 
     // ---- quality / tracks / settings ----------------------------------------------------
-    fun setQualityCap(height: Int) {
+    fun updateQualityCap(height: Int) {
         qualityCap = height
         prefs.qualityCap = height
         applyVideoConstraints()
     }
 
-    fun setDataSaver(on: Boolean) {
+    fun updateDataSaver(on: Boolean) {
         dataSaver = on
         prefs.dataSaver = on
         applyVideoConstraints()

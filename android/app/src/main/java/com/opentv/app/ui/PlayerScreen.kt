@@ -396,8 +396,8 @@ private fun SettingsPanel(vm: MainViewModel, onToast: (Hud) -> Unit) {
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(vertical = 12.dp)) {
         if (pm.videoHeights.isNotEmpty()) {
             SectionTitle("Quality")
-            OptionRow("Auto", pm.qualityCap == 0) { pm.setQualityCap(0) }
-            pm.videoHeights.forEach { h -> OptionRow("${h}p", pm.qualityCap == h) { pm.setQualityCap(h) } }
+            OptionRow("Auto", pm.qualityCap == 0) { pm.updateQualityCap(0) }
+            pm.videoHeights.forEach { h -> OptionRow("${h}p", pm.qualityCap == h) { pm.updateQualityCap(h) } }
         }
         if (pm.audioOptions.size > 1) {
             SectionTitle("Audio")
@@ -415,7 +415,7 @@ private fun SettingsPanel(vm: MainViewModel, onToast: (Hud) -> Unit) {
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Text("Data saver (max 480p, no logos)", Modifier.weight(1f), color = MaterialTheme.colorScheme.onSurface)
-            Switch(checked = pm.dataSaver, onCheckedChange = { pm.setDataSaver(it) })
+            Switch(checked = pm.dataSaver, onCheckedChange = { pm.updateDataSaver(it) })
         }
         SectionTitle("Sleep timer")
         listOf(0 to "Off", 15 to "15 min", 30 to "30 min", 60 to "60 min").forEach { (m, label) ->
